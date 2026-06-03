@@ -1,0 +1,74 @@
+<!-- subpkg/hash/fileHash.wxml - 笑声文档工具箱 · 文件哈希 -->
+<view class="container">
+  <view class="card">
+    <view class="card-title">🔐 文件哈希校验</view>
+    <view class="card-desc">选择任意文件计算 MD5 值，用于校验文件是否完整或被篡改</view>
+  </view>
+
+  <view class="card">
+    <view class="step-title">选择文件</view>
+    <view class="upload-zone" bindtap="selectFile" wx:if="{{!fileInfo}}">
+      <view class="upload-zone-icon">📁</view>
+      <view class="upload-zone-text">点击选择任意文件</view>
+      <view class="upload-zone-hint">大文件自动分块计算，实时显示进度</view>
+    </view>
+    <view class="file-item" wx:if="{{fileInfo}}" style="border:none;padding:0;background:transparent;">
+      <view class="file-order" style="background:linear-gradient(135deg,#74b9ff,#0984e3);">#</view>
+      <view class="file-info">
+        <text class="file-name">{{fileInfo.name}}</text>
+        <text class="file-size">{{fileInfo.sizeText}}<text wx:if="{{fileInfo.isLarge}}" class="tag tag-orange" style="margin-left:8rpx;">大文件</text></text>
+      </view>
+      <text style="color:#1677ff;font-size:26rpx;" bindtap="selectFile">重选</text>
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="startCalculate" disabled="{{!fileInfo || calculating}}" wx:if="{{fileInfo}}">
+    {{calculating ? '计算中...' : '🔍 计算 MD5'}}
+  </button>
+
+  <view class="progress-wrap" wx:if="{{calculating}}">
+    <view class="progress-bar"><view class="progress-fill" style="width:{{progress}}%;"></view></view>
+    <view class="progress-text">{{progress < 100 ? '已处理 ' + progress + '%' : '计算完成！'}}</view>
+  </view>
+
+  <view class="result-section" wx:if="{{hashResult}}">
+    <view class="result-card">
+      <view class="result-title">✅ 计算完成</view>
+    </view>
+
+    <view class="card" style="margin-top:16rpx;">
+      <text style="font-size:24rpx;color:#999;">MD5（小写）</text>
+      <view style="background:#fafbfc;border-radius:12rpx;padding:20rpx;margin:10rpx 0;">
+        <text style="font-family:monospace;font-size:28rpx;color:#333;word-break:break-all;" selectable>{{hashResult.lower}}</text>
+      </view>
+      <view style="text-align:right;"><text style="font-size:26rpx;color:#1677ff;" bindtap="copyLower">📋 复制</text></view>
+    </view>
+
+    <view class="card">
+      <view class="flex-between" style="margin-bottom:8rpx;">
+        <text style="font-size:24rpx;color:#999;">MD5（大写）</text>
+        <text style="font-size:24rpx;color:#1677ff;" bindtap="copyUpper">📋 复制</text>
+      </view>
+      <view style="background:#fafbfc;border-radius:12rpx;padding:20rpx;">
+        <text style="font-family:monospace;font-size:28rpx;color:#333;word-break:break-all;" selectable>{{hashResult.upper}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <text style="font-size:24rpx;color:#bbb;display:block;">文件：{{fileInfo.name}}</text>
+      <text style="font-size:24rpx;color:#bbb;display:block;">大小：{{fileInfo.sizeText}}</text>
+      <text style="font-size:24rpx;color:#bbb;display:block;">耗时：{{hashResult.elapsed}} 秒</text>
+    </view>
+
+    <!-- 手动对比 -->
+    <view class="card">
+      <view class="step-title">🔍 手动对比</view>
+      <view class="input-row">
+        <text class="label">输入MD5</text>
+        <input type="text" placeholder="粘贴MD5值进行对比" value="{{compareInput}}" bindinput="onCompareInput" style="font-family:monospace;"/>
+      </view>
+      <view wx:if="{{compareResult === 'match'}}" style="padding:14rpx;background:#f6ffed;border-radius:10rpx;margin-top:12rpx;font-size:26rpx;color:#52c41a;">✅ MD5 匹配，文件完整无误</view>
+      <view wx:if="{{compareResult === 'mismatch'}}" style="padding:14rpx;background:#fff1f0;border-radius:10rpx;margin-top:12rpx;font-size:26rpx;color:#ff4d4f;">❌ MD5 不匹配，文件可能已损坏或被篡改</view>
+    </view>
+  </view>
+</view>

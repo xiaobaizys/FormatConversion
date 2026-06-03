@@ -1,0 +1,131 @@
+<!--
+  pages/index/index.wxml
+  笑声文档工具箱 - 首页（严格2列统一布局）
+-->
+
+<view class="page">
+  <!-- 顶部品牌区 -->
+  <view class="hero">
+    <view class="hero-bg"></view>
+    <view class="hero-emoji">{{heroEmoji}}</view>
+    <view class="hero-title">笑声文档工具箱</view>
+    <view class="hero-subtitle">纯本地处理 · 安全不传云 · 即开即用</view>
+    <view class="hero-badge">
+      <text class="badge-dot"></text>
+      <text>所有数据均在您的设备本地处理</text>
+    </view>
+  </view>
+
+  <!-- ===== 所有工具统一为 2 列网格布局 ===== -->
+
+  <!-- PDF 处理 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-icon-wrap" style="background:linear-gradient(135deg,#ff6b6b,#ee5a24);">
+        <text>📄</text>
+      </view>
+      <view class="section-info">
+        <text class="section-title">PDF 处理</text>
+        <text class="section-desc">合并、拆分、提取，一站式搞定</text>
+      </view>
+    </view>
+    <view class="grid">
+      <view class="card-item" bindtap="navigateTo" data-url="/subpkg/pdf/merge" hover-class="card-item-hover">
+        <view class="ci-icon" style="background:linear-gradient(135deg,#ff6b6b,#ee5a24);">🔗</view>
+        <text class="ci-name">PDF 合并</text>
+        <text class="ci-desc">多个PDF合并为一个</text>
+      </view>
+      <view class="card-item" bindtap="navigateTo" data-url="/subpkg/pdf/split" hover-class="card-item-hover">
+        <view class="ci-icon" style="background:linear-gradient(135deg,#ffa502,#ff6348);">✂️</view>
+        <text class="ci-name">PDF 拆分</text>
+        <text class="ci-desc">按页数拆分为多个</text>
+      </view>
+      <view class="card-item" bindtap="navigateTo" data-url="/subpkg/pdf/extract" hover-class="card-item-hover">
+        <view class="ci-icon" style="background:linear-gradient(135deg,#ff6348,#c0392b);">📑</view>
+        <text class="ci-name">PDF 提取</text>
+        <text class="ci-desc">提取指定页面</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 二维码工具 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-icon-wrap" style="background:linear-gradient(135deg,#2ed573,#7bed9f);">
+        <text>📱</text>
+      </view>
+      <view class="section-info">
+        <text class="section-title">二维码工具</text>
+        <text class="section-desc">生成与识别，一扫即得</text>
+      </view>
+    </view>
+    <view class="grid">
+      <view class="card-item" bindtap="navigateTo" data-url="/subpkg/qrcode/generate" hover-class="card-item-hover">
+        <view class="ci-icon" style="background:linear-gradient(135deg,#2ed573,#7bed9f);">🔳</view>
+        <text class="ci-name">生成二维码</text>
+        <text class="ci-desc">文本/链接转为二维码</text>
+      </view>
+      <view class="card-item" bindtap="navigateTo" data-url="/subpkg/qrcode/scan" hover-class="card-item-hover">
+        <view class="ci-icon" style="background:linear-gradient(135deg,#1e90ff,#70a1ff);">📷</view>
+        <text class="ci-name">扫描二维码</text>
+        <text class="ci-desc">扫码识别内容</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 格式转换 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-icon-wrap" style="background:linear-gradient(135deg,#a29bfe,#6c5ce7);">
+        <text>🔄</text>
+      </view>
+      <view class="section-info">
+        <text class="section-title">格式转换</text>
+        <text class="section-desc">图片转PDF，Excel转JSON</text>
+      </view>
+    </view>
+    <view class="grid">
+      <view class="card-item" bindtap="navigateTo" data-url="/subpkg/convert/imageToPdf" hover-class="card-item-hover">
+        <view class="ci-icon" style="background:linear-gradient(135deg,#a29bfe,#6c5ce7);">🖼️</view>
+        <text class="ci-name">图片转PDF</text>
+        <text class="ci-desc">多张图片合成PDF</text>
+      </view>
+      <view class="card-item" bindtap="navigateTo" data-url="/subpkg/excel/excelToJson" hover-class="card-item-hover">
+        <view class="ci-icon" style="background:linear-gradient(135deg,#55efc4,#00b894);">📊</view>
+        <text class="ci-name">Excel转JSON</text>
+        <text class="ci-desc">解析Excel为JSON</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 实用工具 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-icon-wrap" style="background:linear-gradient(135deg,#fdcb6e,#f39c12);">
+        <text>🔧</text>
+      </view>
+      <view class="section-info">
+        <text class="section-title">实用工具</text>
+        <text class="section-desc">压缩校验，小巧好用</text>
+      </view>
+    </view>
+    <view class="grid">
+      <view class="card-item" bindtap="navigateTo" data-url="/subpkg/compress/imageCompress" hover-class="card-item-hover">
+        <view class="ci-icon" style="background:linear-gradient(135deg,#fdcb6e,#f39c12);">🗜️</view>
+        <text class="ci-name">图片压缩</text>
+        <text class="ci-desc">压缩体积、节省空间</text>
+      </view>
+      <view class="card-item" bindtap="navigateTo" data-url="/subpkg/hash/fileHash" hover-class="card-item-hover">
+        <view class="ci-icon" style="background:linear-gradient(135deg,#74b9ff,#0984e3);">🔐</view>
+        <text class="ci-name">文件哈希</text>
+        <text class="ci-desc">MD5校验文件完整性</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部 -->
+  <view class="footer">
+    <text class="footer-text">😊 笑声文档工具箱 v1.0.0</text>
+    <text class="footer-sub">所有文件处理均在本地设备完成，不连接任何服务器</text>
+  </view>
+</view>

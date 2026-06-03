@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "subPackages": [
+    {
+      "root": "subpkg/pdf",
+      "name": "pdf",
+      "pages": [
+        "merge",
+        "split",
+        "extract"
+      ]
+    },
+    {
+      "root": "subpkg/qrcode",
+      "name": "qrcode",
+      "pages": [
+        "generate",
+        "scan"
+      ]
+    },
+    {
+      "root": "subpkg/convert",
+      "name": "convert",
+      "pages": [
+        "imageToPdf"
+      ]
+    },
+    {
+      "root": "subpkg/excel",
+      "name": "excel",
+      "pages": [
+        "excelToJson"
+      ]
+    },
+    {
+      "root": "subpkg/compress",
+      "name": "compress",
+      "pages": [
+        "imageCompress"
+      ]
+    },
+    {
+      "root": "subpkg/hash",
+      "name": "hash",
+      "pages": [
+        "fileHash"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["pdf", "qrcode"]
+    }
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "笑声文档工具箱",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5"
+  },
+  "__usePrivacyCheck__": true,
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,58 @@
+<!-- subpkg/pdf/merge.wxml - 笑声文档工具箱 · PDF合并 -->
+<view class="container">
+  <!-- 功能说明卡片 -->
+  <view class="card">
+    <view class="card-title">📎 PDF 合并</view>
+    <view class="card-desc">选择两个或更多 PDF 文件，将它们按顺序合并为一个文档。拖拽 ↑↓ 调整排序。</view>
+  </view>
+
+  <!-- 上传区域 -->
+  <view class="upload-zone" bindtap="selectFiles" wx:if="{{files.length === 0}}">
+    <view class="upload-zone-icon">📂</view>
+    <view class="upload-zone-text">点击选择 PDF 文件</view>
+    <view class="upload-zone-hint">支持多个文件 · 从聊天记录选取</view>
+  </view>
+
+  <!-- 文件列表 -->
+  <view class="card" wx:if="{{files.length > 0}}">
+    <view class="flex-between" style="margin-bottom:16rpx;">
+      <text style="font-weight:700;font-size:28rpx;">已选文件（{{files.length}}）</text>
+      <text style="color:#1677ff;font-size:26rpx;" bindtap="selectFiles">+ 继续添加</text>
+    </view>
+    <view class="file-item" wx:for="{{files}}" wx:key="path">
+      <view class="file-order">{{index + 1}}</view>
+      <view class="file-info">
+        <text class="file-name">{{item.name}}</text>
+        <text class="file-size">{{item.sizeText}}</text>
+      </view>
+      <view class="sort-actions">
+        <view class="sort-btn {{index === 0 ? 'disabled' : ''}}" catchtap="moveUp" data-index="{{index}}">↑</view>
+        <view class="sort-btn {{index === files.length - 1 ? 'disabled' : ''}}" catchtap="moveDown" data-index="{{index}}">↓</view>
+      </view>
+      <view class="file-remove" catchtap="removeFile" data-index="{{index}}">✕</view>
+    </view>
+  </view>
+
+  <!-- 合并按钮 -->
+  <button class="btn-primary" bindtap="startMerge" disabled="{{files.length < 2 || merging}}">
+    {{merging ? '合并中...' : (files.length < 2 ? '请至少选择2个文件' : '🚀 合并 ' + files.length + ' 个文件')}}
+  </button>
+
+  <!-- 进度条 -->
+  <view class="progress-wrap" wx:if="{{merging}}">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width:{{progress}}%;"></view>
+    </view>
+    <view class="progress-text">正在处理第 {{currentStep}}/{{files.length}} 个文件...</view>
+  </view>
+
+  <!-- 结果 -->
+  <view class="result-section" wx:if="{{resultPath}}">
+    <view class="result-card">
+      <view class="result-title">✅ 合并完成！</view>
+      <view class="result-info">已成功将 {{files.length}} 个 PDF 文件合并为 1 个文件</view>
+      <button class="btn-secondary" bindtap="openResult">📂 打开查看</button>
+      <button class="btn-secondary" bindtap="shareResult">📤 分享文件</button>
+    </view>
+  </view>
+</view>

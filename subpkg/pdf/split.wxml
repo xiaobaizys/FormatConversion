@@ -1,0 +1,73 @@
+<!-- subpkg/pdf/split.wxml - 笑声文档工具箱 · PDF拆分 -->
+<view class="container">
+  <view class="card">
+    <view class="card-title">✂️ PDF 拆分</view>
+    <view class="card-desc">选择一个 PDF 文件，按每 N 页拆分为多个独立文档</view>
+  </view>
+
+  <!-- 步骤1：选择文件 -->
+  <view class="card">
+    <view class="step-title">① 选择 PDF 文件</view>
+    <view class="upload-zone" bindtap="selectFile" wx:if="{{!fileInfo}}">
+      <view class="upload-zone-icon">📄</view>
+      <view class="upload-zone-text">点击选择 PDF 文件</view>
+      <view class="upload-zone-hint">支持 .pdf 格式</view>
+    </view>
+    <view class="file-item" wx:if="{{fileInfo}}" style="border:none;padding:0;background:transparent;">
+      <view class="file-order">PDF</view>
+      <view class="file-info">
+        <text class="file-name">{{fileInfo.name}}</text>
+        <text class="file-size">{{fileInfo.sizeText}} · 共 {{fileInfo.pageCount}} 页</text>
+      </view>
+      <text style="color:#1677ff;font-size:26rpx;" bindtap="selectFile">重选</text>
+    </view>
+  </view>
+
+  <!-- 步骤2：设置 -->
+  <view class="card" wx:if="{{fileInfo}}">
+    <view class="step-title">② 设置每份页数</view>
+    <view class="input-row">
+      <input class="quick-input" type="number" placeholder="如输入 5" value="{{pagesPerFile}}" bindinput="onPagesInput"/>
+      <text style="font-size:28rpx;color:#666;margin-left:12rpx;">页/份</text>
+    </view>
+    <view class="split-preview" wx:if="{{splitCount > 0}}">
+      <text>📦 将拆分为 <text style="color:#1677ff;font-weight:800;font-size:36rpx;">{{splitCount}}</text> 个文件</text>
+    </view>
+    <view style="color:#ff4d4f;font-size:24rpx;margin-top:10rpx;" wx:if="{{pagesPerFile > 0 && pagesPerFile >= fileInfo.pageCount}}">
+      每份页数需小于总页数（{{fileInfo.pageCount}}页）
+    </view>
+  </view>
+
+  <!-- 拆分按钮 -->
+  <button class="btn-primary" bindtap="startSplit" disabled="{{!canSplit || splitting}}" wx:if="{{fileInfo}}">
+    {{splitting ? '拆分中...' : '🚀 开始拆分'}}
+  </button>
+
+  <!-- 进度 -->
+  <view class="progress-wrap" wx:if="{{splitting}}">
+    <view class="progress-bar"><view class="progress-fill" style="width:{{progress}}%;"></view></view>
+    <view class="progress-text">正在生成第 {{currentStep}}/{{splitCount}} 个文件...</view>
+  </view>
+
+  <!-- 结果 -->
+  <view class="result-section" wx:if="{{results.length > 0}}">
+    <view class="result-card" style="margin-bottom:16rpx;">
+      <view class="result-title">✅ 拆分完成（共 {{results.length}} 个文件）</view>
+    </view>
+    <view class="card" wx:for="{{results}}" wx:key="index" style="margin-bottom:12rpx;">
+      <view class="flex-between">
+        <view style="display:flex;align-items:center;">
+          <view class="file-order" style="width:44rpx;height:44rpx;font-size:22rpx;">{{index+1}}</view>
+          <view>
+            <text style="font-size:26rpx;font-weight:600;color:#333;display:block;">第 {{item.startPage}}-{{item.endPage}} 页</text>
+            <text style="font-size:22rpx;color:#999;">拆分_{{item.startPage}}-{{item.endPage}}页.pdf</text>
+          </view>
+        </view>
+        <view style="display:flex;gap:10rpx;">
+          <button class="mini-btn" bindtap="openFile" data-path="{{item.localPath}}">打开</button>
+          <button class="mini-btn" bindtap="shareFile" data-path="{{item.localPath}}" data-name="拆分_{{item.startPage}}-{{item.endPage}}页.pdf">分享</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,53 @@
+<!-- subpkg/convert/imageToPdf.wxml - 笑声文档工具箱 · 图片转PDF -->
+<view class="container">
+  <view class="card">
+    <view class="card-title">🖼️ 图片转 PDF</view>
+    <view class="card-desc">选择图片按顺序合成 PDF 文件，支持多选和拍照</view>
+  </view>
+
+  <view class="card">
+    <view class="step-title">选择图片</view>
+    <view style="display:flex;gap:20rpx;">
+      <button class="half-btn" bindtap="selectFromAlbum" style="flex:1;">
+        <text style="font-size:44rpx;display:block;">🖼️</text>
+        <text style="font-size:24rpx;color:#666;margin-top:6rpx;">从相册</text>
+      </button>
+      <button class="half-btn" bindtap="selectFromCamera" style="flex:1;">
+        <text style="font-size:44rpx;display:block;">📸</text>
+        <text style="font-size:24rpx;color:#666;margin-top:6rpx;">拍照</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{images.length > 0}}">
+    <view class="flex-between" style="margin-bottom:16rpx;">
+      <text style="font-weight:700;font-size:28rpx;">已选 {{images.length}} 张</text>
+      <text style="color:#1677ff;font-size:24rpx;" bindtap="selectFromAlbum">+ 添加</text>
+    </view>
+    <scroll-view scroll-x style="white-space:nowrap;">
+      <view style="display:inline-block;position:relative;width:140rpx;height:140rpx;margin-right:14rpx;border-radius:14rpx;overflow:hidden;" wx:for="{{images}}" wx:key="path">
+        <image src="{{item.path}}" mode="aspectFill" style="width:100%;height:100%;"/>
+        <view style="position:absolute;top:6rpx;left:6rpx;min-width:34rpx;height:34rpx;border-radius:17rpx;background:rgba(22,119,255,0.9);color:#fff;font-size:20rpx;display:flex;align-items:center;justify-content:center;padding:0 8rpx;">{{index+1}}</view>
+        <view style="position:absolute;top:6rpx;right:6rpx;width:34rpx;height:34rpx;border-radius:50%;background:rgba(255,77,79,0.9);color:#fff;font-size:20rpx;display:flex;align-items:center;justify-content:center;" catchtap="removeImage" data-index="{{index}}">✕</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <button class="btn-primary" bindtap="startConvert" disabled="{{images.length === 0 || converting}}">
+    {{converting ? '转换中...' : '🖼️ 转为PDF'}}
+  </button>
+
+  <view class="progress-wrap" wx:if="{{converting}}">
+    <view class="progress-bar"><view class="progress-fill" style="width:100%;"></view></view>
+    <view class="progress-text">正在处理 {{images.length}} 张图片...</view>
+  </view>
+
+  <view class="result-section" wx:if="{{resultPath}}">
+    <view class="result-card">
+      <view class="result-title">✅ 转换完成！</view>
+      <view class="result-info">{{images.length}} 张图片已合成为 PDF 文件</view>
+      <button class="btn-secondary" bindtap="openResult">📂 打开查看</button>
+      <button class="btn-secondary" bindtap="shareResult">📤 分享文件</button>
+    </view>
+  </view>
+</view>

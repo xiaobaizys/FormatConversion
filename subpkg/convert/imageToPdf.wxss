@@ -1,0 +1,13 @@
+/* subpkg/convert/imageToPdf.wxss - 笑声文档工具箱 */
+
+.half-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0;
+  background: #fafbfc;
+  border: 2rpx dashed #d0d5dd;
+  border-radius: 18rpx;
+}
+.half-btn::after { border: none; }
+.half-btn:active { border-color: #1677ff; background: #f0f7ff; }

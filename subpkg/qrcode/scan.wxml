@@ -1,0 +1,47 @@
+<!-- subpkg/qrcode/scan.wxml - 笑声文档工具箱 · 扫描二维码 -->
+<view class="container">
+  <view class="card">
+    <view class="card-title">📷 扫描二维码</view>
+    <view class="card-desc">使用摄像头扫码，或从相册识别二维码/条形码</view>
+  </view>
+
+  <view style="display:flex;gap:20rpx;margin-bottom:20rpx;">
+    <button class="scan-mode-btn" bindtap="scanFromCamera" style="flex:1;">
+      <text style="font-size:52rpx;display:block;">📸</text>
+      <text style="font-size:26rpx;color:#555;margin-top:8rpx;">相机扫描</text>
+    </button>
+    <button class="scan-mode-btn" bindtap="scanFromAlbum" style="flex:1;">
+      <text style="font-size:52rpx;display:block;">🖼️</text>
+      <text style="font-size:26rpx;color:#555;margin-top:8rpx;">相册识别</text>
+    </button>
+  </view>
+
+  <view class="result-section" wx:if="{{scanResult}}">
+    <view class="result-card">
+      <view class="result-title">✅ 识别结果</view>
+      <view style="margin-bottom:12rpx;">
+        <text class="tag tag-blue">{{scanTypeText}}</text>
+        <text class="tag tag-green" wx:if="{{isURL}}">网址</text>
+      </view>
+      <view style="background:#1e1e1e;border-radius:12rpx;padding:20rpx;margin-bottom:20rpx;">
+        <text style="font-family:monospace;font-size:26rpx;color:#a8d8a8;word-break:break-all;line-height:1.6;" selectable>{{scanResult}}</text>
+      </view>
+      <view style="display:flex;flex-wrap:wrap;gap:12rpx;">
+        <button class="mini-act-btn" bindtap="copyResult">📋 复制</button>
+        <button class="mini-act-btn" bindtap="openURL" wx:if="{{isURL}}">🌐 打开</button>
+        <button class="mini-act-btn" bindtap="startScan">🔄 重新扫</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{scanHistory.length > 0}}">
+    <view class="flex-between" style="margin-bottom:12rpx;">
+      <text style="font-weight:700;font-size:28rpx;">📋 扫描历史</text>
+      <text style="color:#ff4d4f;font-size:24rpx;" bindtap="clearHistory">清空</text>
+    </view>
+    <view class="history-item" wx:for="{{scanHistory}}" wx:key="index" bindtap="copyHistoryItem" data-text="{{item.text}}">
+      <text class="tag tag-blue" style="margin-right:12rpx;flex-shrink:0;">{{item.typeText}}</text>
+      <text style="font-size:26rpx;color:#666;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{item.text}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,33 @@
+/* subpkg/pdf/split.wxss - 笑声文档工具箱 */
+
+.quick-input {
+  flex: 1;
+  height: 76rpx;
+  background: #fafbfc;
+  border-radius: 14rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+}
+.quick-input:focus { border-color: #1677ff; background: #fff; }
+
+.split-preview {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  background: #f0f7ff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+  text-align: center;
+}
+
+.mini-btn {
+  padding: 12rpx 20rpx;
+  font-size: 24rpx;
+  background: #f0f7ff;
+  color: #1677ff;
+  border-radius: 8rpx;
+  border: none;
+  font-weight: 500;
+}
+.mini-btn::after { border: none; }

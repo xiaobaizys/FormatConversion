@@ -1,0 +1,11 @@
+/* subpkg/excel/excelToJson.wxss - 笑声文档工具箱 */
+
+.sheet-chip {
+  padding: 14rpx 22rpx;
+  background: #f8f9fa;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  color: #555;
+  border: 2rpx solid transparent;
+}
+.sheet-chip.active { background: #e6f4ff; border-color: #1677ff; color: #1677ff; font-weight: 600; }

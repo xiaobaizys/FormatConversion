@@ -1,0 +1,33 @@
+/* subpkg/qrcode/scan.wxss - 笑声文档工具箱 */
+
+.scan-mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28rpx 0;
+  background: #fff;
+  border-radius: 20rpx;
+  border: none;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.04);
+}
+.scan-mode-btn::after { border: none; }
+.scan-mode-btn:active { background: #f5f5f5; transform: scale(0.97); }
+
+.mini-act-btn {
+  padding: 14rpx 24rpx;
+  font-size: 24rpx;
+  background: #f0f7ff;
+  color: #1677ff;
+  border-radius: 10rpx;
+  border: none;
+  font-weight: 500;
+}
+.mini-act-btn::after { border: none; }
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.history-item:last-child { border-bottom: none; }

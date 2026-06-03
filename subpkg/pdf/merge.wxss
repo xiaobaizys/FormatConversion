@@ -1,0 +1,26 @@
+/* subpkg/pdf/merge.wxss - 笑声文档工具箱 */
+
+.sort-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  margin-right: 10rpx;
+}
+
+.sort-btn {
+  width: 44rpx;
+  height: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  color: #666;
+  line-height: 1;
+}
+
+.sort-btn.disabled {
+  opacity: 0.25;
+  pointer-events: none;
+}

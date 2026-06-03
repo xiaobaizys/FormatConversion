@@ -1,0 +1,35 @@
+<!-- subpkg/qrcode/generate.wxml - 笑声文档工具箱 · 生成二维码 -->
+<view class="container">
+  <view class="card">
+    <view class="card-title">🔳 生成二维码</view>
+    <view class="card-desc">输入文本或链接，一键生成二维码图片。支持保存到相册。</view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="card">
+    <view class="step-title">输入内容</view>
+    <textarea class="input-area" style="min-height:140rpx;" placeholder="请输入文本、网址、电话号码等..." value="{{inputText}}" bindinput="onTextInput" maxlength="500" auto-height/>
+    <view style="text-align:right;font-size:24rpx;color:#bbb;margin-top:8rpx;">{{inputText.length}}/500</view>
+  </view>
+
+  <button class="btn-primary" bindtap="generate" disabled="{{!inputText || generating}}">
+    {{generating ? '生成中...' : '✨ 生成二维码'}}
+  </button>
+
+  <view class="processing-tip" wx:if="{{generating}}">
+    <view class="processing-spinner"></view>
+    <view class="processing-msg">正在生成二维码...</view>
+  </view>
+
+  <!-- 二维码展示 -->
+  <view class="qrcode-section" wx:if="{{showQRCode}}">
+    <view class="qrcode-card">
+      <canvas canvas-id="qrcodeCanvas" style="width:{{canvasSize}}px;height:{{canvasSize}}px;border-radius:12rpx;"></canvas>
+      <view style="font-size:26rpx;color:#52c41a;margin-top:18rpx;font-weight:600;">✅ 二维码已生成</view>
+    </view>
+    <view style="display:flex;gap:20rpx;width:100%;margin-top:24rpx;">
+      <button class="btn-secondary" bindtap="saveQRCode">💾 保存到相册</button>
+      <button class="btn-secondary" bindtap="regenerate">🔄 重新生成</button>
+    </view>
+  </view>
+</view>
